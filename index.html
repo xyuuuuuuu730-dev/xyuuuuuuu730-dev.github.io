@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ 神秘運勢占卜 ✨</title>
+  <meta name="description" content="一個有趣的運勢占卜網站，點擊水晶球探索你的運勢！包含工作、學業、愛情、金錢等多方面分析。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 星空背景 Canvas -->
+  <canvas id="starfield"></canvas>
+
+  <div class="container">
+    <!-- ===== 首頁區塊 ===== -->
+    <header id="hero">
+      <h1>✨ 神秘運勢占卜 ✨</h1>
+      <p class="subtitle">點擊水晶球，揭開命運的面紗</p>
+      <p class="intro">探索你在工作、學業、愛情、金錢等方面的運勢吧！<br>每次占卜都是一段新的旅程 🔮</p>
+    </header>
+
+    <!-- ===== 占卜互動區 ===== -->
+    <section id="oracle-section">
+      <div id="crystal-ball" role="button" tabindex="0" aria-label="點擊占卜">
+        <canvas id="crystal-canvas" width="200" height="200"></canvas>
+        <span class="crystal-label">點我占卜</span>
+      </div>
+      <p class="hint">👆 點擊水晶球開始占卜</p>
+    </section>
+
+    <!-- ===== 結果區塊 ===== -->
+    <section id="result-section" class="hidden" aria-live="polite">
+      <div class="result-card">
+        <div class="result-header">
+          <span id="result-emoji" class="result-emoji"></span>
+          <h2 id="result-name" class="result-name"></h2>
+        </div>
+        <p id="result-desc" class="result-desc"></p>
+
+        <div class="aspects">
+          <div class="aspect-item">
+            <span class="aspect-icon">💼</span>
+            <span class="aspect-label">工作</span>
+            <div id="aspect-work" class="aspect-bar-wrap"><div class="aspect-bar"></div></div>
+            <span id="work-text" class="aspect-text"></span>
+          </div>
+          <div class="aspect-item">
+            <span class="aspect-icon">📚</span>
+            <span class="aspect-label">學業</span>
+            <div id="aspect-study" class="aspect-bar-wrap"><div class="aspect-bar"></div></div>
+            <span id="study-text" class="aspect-text"></span>
+          </div>
+          <div class="aspect-item">
+            <span class="aspect-icon">💕</span>
+            <span class="aspect-label">愛情</span>
+            <div id="aspect-love" class="aspect-bar-wrap"><div class="aspect-bar"></div></div>
+            <span id="love-text" class="aspect-text"></span>
+          </div>
+          <div class="aspect-item">
+            <span class="aspect-icon">💰</span>
+            <span class="aspect-label">金錢</span>
+            <div id="aspect-money" class="aspect-bar-wrap"><div class="aspect-bar"></div></div>
+            <span id="money-text" class="aspect-text"></span>
+          </div>
+        </div>
+
+        <p id="result-quote" class="result-quote"></p>
+
+        <button id="retry-btn" class="btn-retry">🔮 再占卜一次</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>僅供娛樂，命運掌握在自己手中 ✊</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

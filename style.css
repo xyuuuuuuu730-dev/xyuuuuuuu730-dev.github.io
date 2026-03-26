@@ -1,0 +1,346 @@
+/* ===========================
+   全域變數與 Reset
+   =========================== */
+:root {
+  --bg-dark: #0d0b1a;
+  --bg-card: rgba(25, 20, 55, 0.85);
+  --primary: #a78bfa;
+  --primary-glow: #c4b5fd;
+  --accent: #f0abfc;
+  --text: #e8e0f0;
+  --text-dim: #a097b2;
+  --gold: #fbbf24;
+  --bar-bg: rgba(255, 255, 255, 0.08);
+  --radius: 16px;
+  --font: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===========================
+   Canvas 星空背景
+   =========================== */
+#starfield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===========================
+   容器
+   =========================== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===========================
+   首頁 Header
+   =========================== */
+#hero {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+#hero h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--primary-glow), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+}
+
+.intro {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ===========================
+   占卜互動區 — 水晶球
+   =========================== */
+#oracle-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+#crystal-ball {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#crystal-ball:hover,
+#crystal-ball:focus {
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgba(167, 139, 250, 0.5);
+  outline: none;
+}
+
+#crystal-ball:active {
+  transform: scale(0.95);
+}
+
+#crystal-canvas {
+  border-radius: 50%;
+}
+
+.crystal-label {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: var(--primary-glow);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hint {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* ===========================
+   水晶球旋轉動畫 (占卜中)
+   =========================== */
+#crystal-ball.spinning {
+  animation: spin3d 1s ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes spin3d {
+  0%   { transform: rotateY(0deg) scale(1); }
+  50%  { transform: rotateY(180deg) scale(1.15); }
+  100% { transform: rotateY(360deg) scale(1); }
+}
+
+/* ===========================
+   結果區
+   =========================== */
+#result-section {
+  width: 100%;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+#result-section.hidden {
+  display: none;
+}
+
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.result-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: bounceIn 0.5s ease-out;
+}
+
+.result-name {
+  font-size: 1.5rem;
+  color: var(--primary-glow);
+  font-weight: 700;
+}
+
+.result-desc {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  padding: 0 0.25rem;
+}
+
+/* ===========================
+   各面向分析
+   =========================== */
+.aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.aspect-item {
+  display: grid;
+  grid-template-columns: 2rem 3rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aspect-icon {
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.aspect-label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.aspect-bar-wrap {
+  height: 10px;
+  background: var(--bar-bg);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.aspect-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aspect-text {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  min-width: 3rem;
+  text-align: right;
+}
+
+/* ===========================
+   結語
+   =========================== */
+.result-quote {
+  text-align: center;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.95rem;
+  padding: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* ===========================
+   再占卜按鈕
+   =========================== */
+.btn-retry {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bg-dark);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-retry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(167, 139, 250, 0.4);
+}
+
+.btn-retry:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+/* ===========================
+   動畫
+   =========================== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ===========================
+   RWD
+   =========================== */
+@media (max-width: 360px) {
+  #hero h1 { font-size: 1.6rem; }
+  .result-card { padding: 1.5rem 1rem; }
+  .aspect-item { grid-template-columns: 1.5rem 2.5rem 1fr auto; gap: 0.35rem; }
+}
